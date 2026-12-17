@@ -380,21 +380,13 @@ main {
   animation: hero-float 5.5s ease-in-out infinite;
   /* Ground shadow + soft green ambient — no top-clip mask */
   filter:
-    drop-shadow(0 28px 40px rgba(0, 0, 0, 0.7))
-    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45))
-    drop-shadow(0 0 36px rgba(47, 224, 138, 0.26));
+    drop-shadow(0 22px 36px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 28px rgba(47, 224, 138, 0.22));
 }
 
-/* Soft bottom/side vignette only — top of art stays sharp (TASKS badge) */
+/* No plate / vignette — transparent PNG sits on page glow */
 .hero-art-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background:
-    linear-gradient(180deg, transparent 70%, rgba(6, 13, 18, 0.55) 100%),
-    radial-gradient(ellipse 85% 70% at 50% 55%, transparent 55%, rgba(6, 13, 18, 0.35) 100%);
+  display: none;
 }
 
 .hero-art {
@@ -404,8 +396,8 @@ main {
   object-fit: contain;
   object-position: center top;
   display: block;
-  /* Near-black plate dissolves into page canvas */
-  mix-blend-mode: lighten;
+  background: transparent;
+  mix-blend-mode: normal;
   transform: translateZ(0);
 }
 
