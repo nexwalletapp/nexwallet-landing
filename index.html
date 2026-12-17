@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1418" />
+  <meta name="description" content="Nexwallet — invite friends, earn rewards. Download for Android." />
+  <title>Nexwallet — Invite & earn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/app_icon.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" id="top" data-i18n-aria="brandAria">
+        <img src="assets/app_icon.png" alt="" width="36" height="36" />
+        <span>Nexwallet<span class="dot">.</span></span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-ur" aria-pressed="false">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="spark">✦</span> <span data-i18n="eyebrow">TURN INVITES INTO REWARDS</span></p>
+        <h1>
+          <span data-i18n="h1a">Invite friends.</span><br />
+          <span class="accent" data-i18n="h1b">Earn together.</span>
+        </h1>
+        <p class="sub" data-i18n="sub">Tasks + friends. Two ways to grow your wallet.</p>
+
+        <div class="earn-row">
+          <div class="earn-block">
+            <p class="earn-label" data-i18n="earnLabel">EARN UP TO</p>
+            <p class="earn-value">60%<span class="arrow" aria-hidden="true">↑</span></p>
+            <p class="earn-note" data-i18n="earnNote">daily task rewards*</p>
+          </div>
+          <div class="task-chip">
+            <span class="box" aria-hidden="true">✓</span>
+            <span data-i18n="taskChip">Do tasks. Earn rewards.</span>
+          </div>
+        </div>
+
+        <div class="invite-card">
+          <div class="invite-left">
+            <div class="invite-icon" aria-hidden="true">👥</div>
+            <div>
+              <h3 data-i18n="inviteTitle">Invite friends</h3>
+              <p data-i18n="inviteSub">Earn a referral reward*</p>
+            </div>
+          </div>
+          <div class="invite-pct">0.5%</div>
+        </div>
+
+        <p class="disclaimer" data-i18n="disclaimer">*Rewards vary. Earnings aren’t guaranteed.</p>
+      </div>
+
+      <div class="stage reveal delay-1">
+        <div class="stage-glow" aria-hidden="true"></div>
+
+        <!-- Premium 3D hero art (header logo stays in top bar) -->
+        <div class="hero-scene" aria-label="Nexwallet reward scene">
+          <div class="hero-art-wrap">
+            <img
+              class="hero-art"
+              src="assets/hero_3d.png"
+              alt="Nexwallet assistant, checklist and wallet with reward coins"
+              width="640"
+              height="640"
+            />
+          </div>
+          <p class="art-caption" data-i18n="artCaption">Your next earning move starts with one invite.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tribox-style: fixed on viewport, does not scroll with hero -->
+    <aside class="float-stack" aria-label="Social">
+      <a class="float-btn" href="https://wa.me/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+        <img src="assets/logo_whatsapp.png" alt="" />
+      </a>
+      <a class="float-btn" href="https://t.me/" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
+        <img src="assets/logo_telegram.png" alt="" />
+      </a>
+      <button type="button" class="float-btn support" id="support-btn" title="Support" aria-label="Support">💬</button>
+    </aside>
+
+    <section class="wrap section reveal">
+      <p class="kicker" data-i18n="stepsKicker">01 / YOUR NEXT MOVE</p>
+      <h2 data-i18n="stepsTitle">Ready. Set. Earn.</h2>
+      <div class="steps">
+        <article class="step">
+          <div class="num">01</div>
+          <h3 data-i18n="step1Title">Download</h3>
+          <p data-i18n="step1Body">Get Nexwallet on Android and open your invite.</p>
+        </article>
+        <article class="step">
+          <div class="num">02</div>
+          <h3 data-i18n="step2Title">Sign up & bind wallet</h3>
+          <p data-i18n="step2Body">Create your account and link payout details.</p>
+        </article>
+        <article class="step">
+          <div class="num">03</div>
+          <h3 data-i18n="step3Title">Do tasks. Earn.</h3>
+          <p data-i18n="step3Body">Complete tasks and invite friends for bonuses.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section why-section reveal">
+      <div class="why">
+        <p class="kicker" data-i18n="whyKicker">02 / MORE REASONS TO JOIN</p>
+        <h2 data-i18n="whyTitle">Why choose Nexwallet?</h2>
+        <div class="why-grid">
+          <article class="why-item">
+            <div class="why-icon">
+              <img src="assets/why_shield.jpg" alt="" width="72" height="72" />
+            </div>
+            <div class="why-copy">
+              <h3 data-i18n="why1Title">Trusted protection.</h3>
+              <p data-i18n="why1Body">Built for a stable, reliable earning experience you can count on.</p>
+            </div>
+          </article>
+          <article class="why-item">
+            <div class="why-icon">
+              <img src="assets/why_bolt.jpg" alt="" width="72" height="72" />
+            </div>
+            <div class="why-copy">
+              <h3 data-i18n="why2Title">Quick experience.</h3>
+              <p data-i18n="why2Body">Smooth task flow. Simple ways to earn and invite.</p>
+            </div>
+          </article>
+          <article class="why-item">
+            <div class="why-icon">
+              <img src="assets/why_clipboard.jpg" alt="" width="72" height="72" />
+            </div>
+            <div class="why-copy">
+              <h3 data-i18n="why3Title">More ways. More rewards.</h3>
+              <p data-i18n="why3Body">Tasks and referrals — grow your wallet on your schedule.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer reveal">
+    <div class="footer-brand">Nexwallet<span class="dot">.</span></div>
+    <p data-i18n="footerTag">Invite friends. Earn together.</p>
+    <div class="footer-meta">
+      <span>© 2026 Nexwallet</span>
+      <span data-i18n="madeFor">Made for Android</span>
+      <a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/" target="_blank" rel="noopener" data-i18n="channel">Official channel</a>
+    </div>
+  </footer>
+
+  <div class="download-bar">
+    <button type="button" class="download-btn" id="download-btn">
+      <span class="dl-left">
+        <span class="dl-icon" aria-hidden="true">⬇</span>
+        <span>
+          <span data-i18n="dlTitle">Download & earn now</span>
+          <small data-i18n="dlSub">Android · Demo build</small>
+        </span>
+      </span>
+      <span class="dl-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
