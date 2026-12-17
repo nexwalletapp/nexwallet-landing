@@ -36,12 +36,14 @@ body {
   font-family: var(--font);
   color: var(--ink);
   background:
-    radial-gradient(900px 520px at 85% 8%, rgba(214, 255, 46, 0.22), transparent 55%),
+    radial-gradient(900px 520px at 85% 12%, rgba(214, 255, 46, 0.2), transparent 58%),
     radial-gradient(700px 480px at 8% 18%, rgba(62, 203, 255, 0.18), transparent 50%),
     radial-gradient(600px 400px at 50% 70%, rgba(61, 255, 200, 0.08), transparent 55%),
     linear-gradient(180deg, var(--canvas) 0%, var(--canvas-2) 55%, #071018 100%);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip-x without forcing clip-y (avoids top art / shadow cut) */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 img {
@@ -69,16 +71,19 @@ main {
   position: sticky;
   top: 0;
   z-index: 40;
+  overflow: visible;
   backdrop-filter: blur(16px);
-  background: rgba(6, 13, 18, 0.78);
+  background: rgba(6, 13, 18, 0.92);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 }
 
 .top-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 0;
+  padding: 14px 0 16px;
+  overflow: visible;
 }
 
 .brand {
@@ -88,13 +93,20 @@ main {
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 1.15rem;
+  overflow: visible;
 }
 
 .brand img {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  box-shadow: 0 0 0 1px rgba(214, 255, 46, 0.35), 0 8px 22px rgba(0, 0, 0, 0.4);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: block;
+  object-fit: cover;
+  /* Soft edge so logo doesn't look cut against header */
+  box-shadow:
+    0 0 0 1px rgba(214, 255, 46, 0.35),
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(47, 224, 138, 0.18);
 }
 
 .brand .dot {
@@ -130,11 +142,12 @@ main {
 
 /* Hero */
 .hero {
-  padding: 28px 0 20px;
+  padding: 36px 0 20px;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 24px 32px;
   align-items: center;
+  overflow: visible;
 }
 
 .eyebrow {
@@ -328,15 +341,16 @@ main {
   display: grid;
   place-items: center;
   width: 100%;
+  overflow: visible;
 }
 
 .stage-glow {
   position: absolute;
-  inset: 6% 2%;
+  inset: -4% -6% 4%;
   background:
-    radial-gradient(circle at 50% 48%, rgba(47, 224, 138, 0.32), transparent 55%),
-    radial-gradient(circle at 48% 52%, rgba(214, 255, 46, 0.14), transparent 62%);
-  filter: blur(22px);
+    radial-gradient(circle at 50% 42%, rgba(47, 224, 138, 0.34), transparent 58%),
+    radial-gradient(circle at 48% 52%, rgba(214, 255, 46, 0.16), transparent 64%);
+  filter: blur(28px);
   pointer-events: none;
   z-index: 0;
   animation: pulse-glow 5s ease-in-out infinite;
@@ -355,31 +369,49 @@ main {
   align-items: center;
   gap: 10px;
   z-index: 1;
+  overflow: visible;
+  padding-top: 28px; /* room for TASKS badge — no top cut */
 }
 
 .hero-art-wrap {
   position: relative;
   width: 100%;
+  overflow: visible;
   animation: hero-float 5.5s ease-in-out infinite;
-  /* Soft ground shadow — transparent PNG floats on page */
+  /* Ground shadow + soft green ambient — no top-clip mask */
   filter:
-    drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35))
-    drop-shadow(0 0 28px rgba(47, 224, 138, 0.22));
+    drop-shadow(0 28px 40px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 36px rgba(47, 224, 138, 0.26));
+}
+
+/* Soft bottom/side vignette only — top of art stays sharp (TASKS badge) */
+.hero-art-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, transparent 70%, rgba(6, 13, 18, 0.55) 100%),
+    radial-gradient(ellipse 85% 70% at 50% 55%, transparent 55%, rgba(6, 13, 18, 0.35) 100%);
 }
 
 .hero-art {
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  max-height: min(520px, 62vh);
   object-fit: contain;
-  object-position: center;
+  object-position: center top;
   display: block;
+  /* Near-black plate dissolves into page canvas */
+  mix-blend-mode: lighten;
+  transform: translateZ(0);
 }
 
 @keyframes hero-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
 }
 
 .art-caption {
@@ -392,16 +424,19 @@ main {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
-/* Fixed like Tribox — stays while page scrolls */
+/* True bottom-right corner — same band as download bar, right side */
 .float-stack {
-  position: fixed;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: fixed !important;
+  right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  top: auto !important;
+  bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
+  left: auto !important;
+  transform: none !important;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  z-index: 55;
+  justify-content: flex-end;
+  gap: 8px;
+  z-index: 56;
 }
 
 .float-btn {
@@ -487,16 +522,21 @@ main {
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
 .step {
   padding: 22px 18px;
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.28),
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(214, 255, 46, 0.06);
   transition: border-color 0.2s ease, transform 0.2s ease;
+  min-width: 0;
 }
 
 .step:hover {
@@ -530,53 +570,99 @@ main {
   line-height: 1.45;
 }
 
+.why-section {
+  padding-top: 28px;
+}
+
 .why {
-  background: linear-gradient(180deg, #f4faf7 0%, #eef6f2 100%);
+  background: linear-gradient(165deg, #9eb5aa 0%, #8aa698 100%);
   color: #12263a;
   border-radius: 28px;
-  padding: 28px 22px 32px;
+  padding: clamp(28px, 3.5vw, 40px);
   margin-bottom: 8px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(18, 38, 58, 0.14);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  overflow: visible;
 }
 
 .why .kicker {
   color: #6b7f88;
 }
 
+.why h2 {
+  margin: 0 0 22px;
+  letter-spacing: -0.03em;
+}
+
 .why-grid {
   display: grid;
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 4px;
+  overflow: visible;
 }
 
 .why-item {
-  display: grid;
-  grid-template-columns: 48px 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
-  align-items: start;
+  align-items: flex-start;
+  padding: 20px 18px 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 38, 58, 0.06);
+  /* Clear elevated lift vs sage panel */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 3px 6px rgba(0, 0, 0, 0.12),
+    0 14px 28px rgba(18, 38, 58, 0.22),
+    0 32px 56px rgba(18, 38, 58, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.why-item:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 8px 14px rgba(0, 0, 0, 0.14),
+    0 22px 40px rgba(18, 38, 58, 0.26),
+    0 44px 72px rgba(18, 38, 58, 0.3);
 }
 
 .why-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #e8ff9a, #b8f5d8);
-  color: #0f6b45;
-  font-size: 1.2rem;
-  box-shadow: 0 8px 18px rgba(47, 224, 138, 0.25);
+  overflow: hidden;
+  background: linear-gradient(160deg, #f7ffe0, #dff8ec);
+  box-shadow:
+    0 12px 24px rgba(47, 224, 138, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.why-item h3 {
+.why-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.why-copy h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.why-item p {
-  margin: 6px 0 0;
+.why-copy p {
+  margin: 8px 0 0;
   color: #5b6b6d;
   font-size: 0.92rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* Footer */
@@ -616,14 +702,15 @@ main {
   color: var(--neon);
 }
 
-/* Sticky download */
+/* Sticky download — leave right gutter for social stack */
 .download-bar {
   position: fixed;
   left: 50%;
   bottom: max(16px, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 50;
-  width: min(560px, calc(100% - 28px));
+  width: min(560px, calc(100% - 100px));
+  max-width: calc(100% - 100px);
   pointer-events: none;
 }
 
@@ -715,26 +802,50 @@ main {
   display: none !important;
 }
 
+/* Tablet */
+@media (max-width: 980px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .why-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 860px) {
   .wrap {
-    width: min(1120px, calc(100% - 28px));
-    padding-right: 52px; /* clear fixed social stack */
+    width: min(1120px, calc(100% - 24px));
+    padding-right: 56px; /* clear fixed social stack */
     box-sizing: border-box;
+  }
+
+  .top-inner {
+    padding: 12px 0;
   }
 
   .hero {
     grid-template-columns: 1fr;
-    padding: 18px 0 28px;
+    padding: 16px 0 24px;
+    gap: 18px;
   }
 
   .stage {
     min-height: 0;
     order: -1;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
   .hero-scene {
-    width: min(100%, 320px);
+    width: min(100%, 300px);
   }
 
   .art-caption {
@@ -742,20 +853,27 @@ main {
   }
 
   .hero-copy {
-    padding-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  .invite-card {
+    flex-wrap: wrap;
   }
 
   .float-stack {
-    right: 8px;
-    top: auto;
-    bottom: 108px;
-    transform: none;
-    gap: 10px;
+    right: 10px !important;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+    gap: 8px;
   }
 
   .float-btn {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .download-bar {
+    width: min(560px, calc(100% - 88px));
+    max-width: calc(100% - 88px);
   }
 
   .steps {
@@ -763,10 +881,44 @@ main {
   }
 
   .hero h1 {
-    font-size: clamp(2.05rem, 8.5vw, 2.7rem);
+    font-size: clamp(2rem, 8.2vw, 2.55rem);
+  }
+
+  .earn-value {
+    font-size: clamp(2.8rem, 12vw, 3.6rem);
+  }
+
+  .why {
+    border-radius: 22px;
+    padding: 20px 16px 22px;
+  }
+
+  .download-bar {
+    width: min(560px, calc(100% - 20px));
   }
 
   main {
     padding-bottom: 110px;
+  }
+}
+
+/* Large laptop+ — roomy hero, socials don't crowd */
+@media (min-width: 1100px) {
+  .hero {
+    gap: 36px 48px;
+    padding: 36px 0 28px;
+  }
+
+  .hero-scene {
+    width: min(100%, 480px);
+  }
+
+  .wrap {
+    width: min(1160px, calc(100% - 48px));
+  }
+
+  .float-stack {
+    right: 22px !important;
+    bottom: max(20px, env(safe-area-inset-bottom, 0px)) !important;
   }
 }
