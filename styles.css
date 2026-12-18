@@ -277,58 +277,101 @@ main {
   box-shadow: 0 0 14px rgba(62, 203, 255, 0.45);
 }
 
-.invite-card {
+/* Prominent referral earning — above-the-fold */
+.referral-card {
   margin-top: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(30, 70, 90, 0.55), rgba(18, 38, 58, 0.75));
-  border: 1px solid rgba(61, 255, 200, 0.22);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(135deg, rgba(214, 255, 46, 0.14), rgba(61, 255, 200, 0.08)),
+    linear-gradient(160deg, rgba(30, 70, 90, 0.7), rgba(18, 38, 58, 0.88));
+  border: 1px solid rgba(214, 255, 46, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(61, 255, 200, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-.invite-left {
+.referral-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
 }
 
-.invite-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+.referral-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, rgba(214, 255, 46, 0.25), rgba(61, 255, 200, 0.12));
+  background: linear-gradient(145deg, rgba(214, 255, 46, 0.35), rgba(61, 255, 200, 0.16));
   color: var(--neon);
-  font-size: 1.2rem;
-  box-shadow: 0 0 18px rgba(214, 255, 46, 0.2);
+  font-size: 1.25rem;
+  box-shadow: 0 0 22px rgba(214, 255, 46, 0.28);
 }
 
-.invite-left h3 {
+.referral-kicker {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-hot);
+  text-shadow: 0 0 14px rgba(238, 255, 122, 0.35);
+}
+
+.referral-copy h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.invite-left p {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+.referral-copy p {
+  margin: 4px 0 0;
+  color: #c5d5de;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 
-.invite-pct {
-  font-size: 1.9rem;
+.referral-pct-wrap {
+  flex-shrink: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.referral-pct-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.referral-pct {
+  font-size: clamp(2.1rem, 5vw, 2.65rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  background: linear-gradient(180deg, var(--mint), var(--cyan));
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--neon-hot), var(--mint) 55%, var(--cyan));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 18px rgba(61, 255, 200, 0.35));
+}
+
+html[dir="rtl"] .referral-pct-wrap {
+  align-items: flex-start;
+  text-align: left;
 }
 
 .disclaimer {
@@ -349,19 +392,21 @@ main {
 
 .stage-glow {
   position: absolute;
-  inset: -4% -6% 4%;
+  inset: -2% -4% 6%;
   background:
-    radial-gradient(circle at 50% 42%, rgba(47, 224, 138, 0.34), transparent 58%),
-    radial-gradient(circle at 48% 52%, rgba(214, 255, 46, 0.16), transparent 64%);
-  filter: blur(28px);
+    radial-gradient(circle at 50% 42%, rgba(47, 224, 138, 0.28), transparent 58%),
+    radial-gradient(circle at 48% 52%, rgba(214, 255, 46, 0.12), transparent 64%);
+  /* Lighter blur for mobile paint cost */
+  filter: blur(18px);
   pointer-events: none;
   z-index: 0;
-  animation: pulse-glow 5s ease-in-out infinite;
+  animation: pulse-glow 6.5s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.04); }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
 }
 
 .hero-scene {
@@ -380,11 +425,9 @@ main {
   position: relative;
   width: 100%;
   overflow: visible;
-  animation: hero-float 5.5s ease-in-out infinite;
-  /* Ground shadow + soft green ambient — no top-clip mask */
-  filter:
-    drop-shadow(0 22px 36px rgba(0, 0, 0, 0.45))
-    drop-shadow(0 0 28px rgba(47, 224, 138, 0.22));
+  animation: hero-float 7s ease-in-out infinite;
+  /* Single drop-shadow — cheaper than multi-layer filters */
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.42));
 }
 
 /* No plate / vignette — transparent PNG sits on page glow */
@@ -405,8 +448,16 @@ main {
 }
 
 @keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-wrap,
+  .stage-glow,
+  .float-btn {
+    animation: none !important;
+  }
 }
 
 .art-caption {
@@ -890,23 +941,30 @@ main {
     font-size: clamp(2.4rem, 11vw, 3.1rem);
   }
 
-  .invite-card {
+  .referral-card {
     flex-wrap: nowrap;
     gap: 10px;
-    padding: 14px;
+    padding: 14px 14px;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
   }
 
-  .invite-left {
+  .referral-left {
     min-width: 0;
     flex: 1;
   }
 
-  .invite-pct {
-    font-size: clamp(1.35rem, 6vw, 1.7rem);
-    flex-shrink: 0;
+  .referral-copy h3 {
+    font-size: 0.98rem;
+  }
+
+  .referral-copy p {
+    font-size: 0.8rem;
+  }
+
+  .referral-pct {
+    font-size: clamp(1.55rem, 7vw, 2rem);
     line-height: 1;
   }
 

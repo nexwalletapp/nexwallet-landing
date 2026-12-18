@@ -8,15 +8,15 @@
   <title>Nexwallet — Invite & earn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/app_icon.png?v=m3" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=m3" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/app_icon.png?v=m4" type="image/png" />
+  <link rel="stylesheet" href="styles.css?v=m4" />
 </head>
 <body>
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#top" id="top" data-i18n-aria="brandAria">
-        <img src="assets/app_icon.png?v=m3" alt="" width="36" height="36" />
+        <img src="assets/app_icon.png?v=m4" alt="" width="40" height="40" decoding="async" />
         <span>Nexwallet<span class="dot">.</span></span>
       </a>
       <div class="lang" role="group" aria-label="Language">
@@ -48,15 +48,20 @@
           </div>
         </div>
 
-        <div class="invite-card">
-          <div class="invite-left">
-            <div class="invite-icon" aria-hidden="true">👥</div>
-            <div>
+        <!-- Prominent referral earning — first-look hero block -->
+        <div class="referral-card" role="group" aria-label="Referral earning">
+          <div class="referral-left">
+            <div class="referral-icon" aria-hidden="true">👥</div>
+            <div class="referral-copy">
+              <p class="referral-kicker" data-i18n="referralLabel">Referral earning</p>
               <h3 data-i18n="inviteTitle">Invite friends</h3>
-              <p data-i18n="inviteSub">Earn a referral reward*</p>
+              <p data-i18n="inviteSub">Invite friends → earn referral reward 0.5%*</p>
             </div>
           </div>
-          <div class="invite-pct">0.5%</div>
+          <div class="referral-pct-wrap">
+            <span class="referral-pct-label" data-i18n="referralLabelShort">Referral</span>
+            <span class="referral-pct">0.5%</span>
+          </div>
         </div>
 
         <p class="disclaimer" data-i18n="disclaimer">*Rewards vary. Earnings aren’t guaranteed.</p>
@@ -68,13 +73,18 @@
         <!-- Premium 3D hero art (header logo stays in top bar) -->
         <div class="hero-scene" aria-label="Nexwallet reward scene">
           <div class="hero-art-wrap">
-            <img
-              class="hero-art"
-              src="assets/hero_3d.png?v=m3"
-              alt="Nexwallet assistant, checklist and wallet with reward coins"
-              width="640"
-              height="640"
-            />
+            <picture>
+              <source srcset="assets/hero_3d.webp?v=m4" type="image/webp" />
+              <img
+                class="hero-art"
+                src="assets/hero_3d.png?v=m4"
+                alt="Nexwallet assistant, checklist and wallet with reward coins"
+                width="512"
+                height="472"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
           </div>
           <p class="art-caption" data-i18n="artCaption">Your next earning move starts with one invite.</p>
         </div>
@@ -84,10 +94,10 @@
     <!-- Tribox-style: fixed on viewport, does not scroll with hero -->
     <aside class="float-stack" aria-label="Social">
       <a class="float-btn" href="https://wa.me/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-        <img src="assets/logo_whatsapp.png" alt="" />
+        <img src="assets/logo_whatsapp.png?v=m4" alt="" width="56" height="56" decoding="async" />
       </a>
       <a class="float-btn" href="https://t.me/" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
-        <img src="assets/logo_telegram.png" alt="" />
+        <img src="assets/logo_telegram.png?v=m4" alt="" width="56" height="56" decoding="async" />
       </a>
       <button type="button" class="float-btn support" id="support-btn" title="Support" aria-label="Support">💬</button>
     </aside>
@@ -121,7 +131,7 @@
         <div class="why-grid">
           <article class="why-item">
             <div class="why-icon">
-              <img src="assets/why_shield.jpg" alt="" width="72" height="72" />
+              <img src="assets/why_shield.jpg?v=m4" alt="" width="72" height="72" loading="lazy" decoding="async" />
             </div>
             <div class="why-copy">
               <h3 data-i18n="why1Title">Trusted protection.</h3>
@@ -130,7 +140,7 @@
           </article>
           <article class="why-item">
             <div class="why-icon">
-              <img src="assets/why_bolt.jpg" alt="" width="72" height="72" />
+              <img src="assets/why_bolt.jpg?v=m4" alt="" width="72" height="72" loading="lazy" decoding="async" />
             </div>
             <div class="why-copy">
               <h3 data-i18n="why2Title">Quick experience.</h3>
@@ -139,7 +149,7 @@
           </article>
           <article class="why-item">
             <div class="why-icon">
-              <img src="assets/why_clipboard.jpg" alt="" width="72" height="72" />
+              <img src="assets/why_clipboard.jpg?v=m4" alt="" width="72" height="72" loading="lazy" decoding="async" />
             </div>
             <div class="why-copy">
               <h3 data-i18n="why3Title">More ways. More rewards.</h3>
@@ -177,6 +187,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=m3"></script>
+  <script src="app.js?v=m4" defer></script>
 </body>
 </html>
