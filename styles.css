@@ -18,8 +18,8 @@
   --radius: 20px;
   --shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
   --font: "Manrope", "Segoe UI", system-ui, sans-serif;
-  /* Modern Arabic/Urdu UI face — not system Nastaliq fallback */
-  --font-ur: "Cairo", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  /* Premium Urdu calligraphy — stylish Nastaliq (not basic system) */
+  --font-ur: "Noto Nastaliq Urdu", serif;
 }
 
 *,
@@ -371,26 +371,27 @@ main {
   filter: drop-shadow(0 0 18px rgba(61, 255, 200, 0.35));
 }
 
-/* Urdu / RTL — stylish modern type (Cairo), not basic system glyphs */
+/* Urdu / RTL — premium Nastaliq (payri), not basic system glyphs */
 html[dir="rtl"] body {
   font-family: var(--font-ur);
   letter-spacing: 0;
-  word-spacing: 0.02em;
-  line-height: 1.65;
+  word-spacing: 0.04em;
+  line-height: 2;
   text-rendering: optimizeLegibility;
 }
 
 html[dir="rtl"] .eyebrow {
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   text-transform: none;
-  font-weight: 800;
-  font-size: 0.88rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 2.1;
 }
 
 html[dir="rtl"] .hero h1 {
   letter-spacing: 0;
-  line-height: 1.28;
-  font-weight: 800;
+  line-height: 1.85;
+  font-weight: 700;
 }
 
 html[dir="rtl"] .sub,
@@ -401,17 +402,18 @@ html[dir="rtl"] .disclaimer,
 html[dir="rtl"] .referral-copy p,
 html[dir="rtl"] .footer p {
   letter-spacing: 0;
-  line-height: 1.7;
-  font-weight: 600;
+  line-height: 2.15;
+  font-weight: 500;
 }
 
 html[dir="rtl"] .earn-label,
 html[dir="rtl"] .referral-kicker,
 html[dir="rtl"] .referral-pct-label,
 html[dir="rtl"] .kicker {
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   text-transform: none;
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 2;
 }
 
 html[dir="rtl"] .referral-copy h3,
@@ -419,8 +421,8 @@ html[dir="rtl"] .step h3,
 html[dir="rtl"] .why-copy h3,
 html[dir="rtl"] .section h2 {
   letter-spacing: 0;
-  line-height: 1.35;
-  font-weight: 800;
+  line-height: 1.9;
+  font-weight: 700;
 }
 
 html[dir="rtl"] .download-btn,
@@ -428,6 +430,7 @@ html[dir="rtl"] .task-chip,
 html[dir="rtl"] .lang button {
   font-family: var(--font-ur);
   letter-spacing: 0;
+  line-height: 1.9;
 }
 
 html[dir="rtl"] .brand,
