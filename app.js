@@ -45,8 +45,13 @@
       madeFor: 'Made for Android',
       channel: 'Official channel',
       dlTitle: 'Download & earn now',
-      dlSub: 'Android · Preview',
-      dlToast: 'Preview download — real APK host comes later.',
+      dlSub: 'Android · APK',
+      dlToast: 'Download started — Nexwallet.apk',
+      refReady: 'Your referral link',
+      refCopy: 'Copy link',
+      refCopied: 'Referral link copied.',
+      refNote: 'Friend opens this link, then downloads the APK from this page.',
+      inviteBanner: 'Invite link opened. Download the APK to continue.',
       supportToast: 'Support chat coming soon (demo).',
     },
     ur: {
@@ -83,8 +88,13 @@
       madeFor: 'اینڈرائیڈ کے لیے',
       channel: 'آفیشل چینل',
       dlTitle: 'ڈاؤن لوڈ کریں اور کمائیں',
-      dlSub: 'اینڈرائیڈ · پریویو',
-      dlToast: 'پریویو ڈاؤن لوڈ — اصل APK میزبانی بعد میں۔',
+      dlSub: 'اینڈرائیڈ · APK',
+      dlToast: 'ڈاؤن لوڈ شروع — Nexwallet.apk',
+      refReady: 'آپ کا ریفرل لنک',
+      refCopy: 'لنک کاپی',
+      refCopied: 'ریفرل لنک کاپی ہو گیا۔',
+      refNote: 'دوست یہ لنک کھولے، پھر اسی صفحے سے APK ڈاؤن لوڈ کرے۔',
+      inviteBanner: 'دعوت لنک کھل گیا۔ جاری رکھنے کے لیے APK ڈاؤن لوڈ کریں۔',
       supportToast: 'سپورٹ چیٹ جلد (ڈیمو)۔',
     },
   };
@@ -108,10 +118,72 @@
       enBtn.setAttribute('aria-pressed', String(lang === 'en'));
       urBtn.setAttribute('aria-pressed', String(lang === 'ur'));
     }
+
+    const banner = document.getElementById('invite-banner');
+    if (banner && !banner.hidden) banner.textContent = dict.inviteBanner;
   }
 
   function onDownload() {
     toast(copy[lang].dlToast);
+  }
+
+  function landingBase() {
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.hash = '';
+    let href = url.toString();
+    if (href.endsWith('/index.html')) href = href.slice(0, -10);
+    if (!href.endsWith('/')) href += '/';
+    return href;
+  }
+
+  function myReferralCode() {
+    const key = 'nx_ref_code';
+    let code = '';
+    try { code = localStorage.getItem(key) || ''; } catch (_) {}
+    if (!/^NX[A-Z0-9]{6}$/.test(code)) {
+      code = 'NX' + Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0').slice(0, 6);
+      try { localStorage.setItem(key, code); } catch (_) {}
+    }
+    return code;
+  }
+
+  function myReferralLink() {
+    return landingBase() + '?ref=' + encodeURIComponent(myReferralCode());
+  }
+
+  function captureInvite() {
+    const ref = new URLSearchParams(window.location.search).get('ref');
+    if (!ref) return;
+    try { localStorage.setItem('nx_invited_by', ref); } catch (_) {}
+    const banner = document.getElementById('invite-banner');
+    if (banner) {
+      banner.hidden = false;
+      banner.textContent = copy[lang].inviteBanner;
+    }
+  }
+
+  function showReferralLink() {
+    const panel = document.getElementById('referral-share');
+    const input = document.getElementById('referral-link');
+    const card = document.getElementById('referral-card');
+    if (!panel || !input || !card) return;
+    input.value = myReferralLink();
+    panel.hidden = false;
+    card.setAttribute('aria-expanded', 'true');
+  }
+
+  async function copyReferralLink() {
+    const input = document.getElementById('referral-link');
+    const link = myReferralLink();
+    if (input) input.value = link;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast(copy[lang].refCopied);
+    } catch (_) {
+      input?.select();
+      toast(copy[lang].refCopied);
+    }
   }
 
   document.getElementById('lang-en')?.addEventListener('click', () => applyLang('en'));
@@ -119,10 +191,13 @@
 
   document.getElementById('download-btn')?.addEventListener('click', onDownload);
   document.getElementById('hero-download')?.addEventListener('click', onDownload);
+  document.getElementById('referral-card')?.addEventListener('click', showReferralLink);
+  document.getElementById('referral-copy')?.addEventListener('click', copyReferralLink);
 
   document.getElementById('support-btn')?.addEventListener('click', () => {
     toast(copy[lang].supportToast);
   });
 
   applyLang('en');
+  captureInvite();
 })();

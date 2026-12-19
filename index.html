@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="assets/app_icon.png?v=m14" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=m14" />
+  <link rel="icon" href="assets/app_icon.png?v=m15" type="image/png" />
+  <link rel="stylesheet" href="styles.css?v=m15" />
 </head>
 <body>
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#top" id="top">
-        <img src="assets/app_icon.png?v=m14" alt="" width="42" height="42" decoding="async" />
+        <img src="assets/app_icon.png?v=m15" alt="" width="42" height="42" decoding="async" />
         <span>Nexwallet<span class="dot">.</span></span>
       </a>
       <div class="lang" role="group" aria-label="Language">
@@ -50,7 +50,7 @@
             </div>
           </div>
 
-          <div class="referral-card" role="group" aria-label="Referral earning">
+          <button type="button" class="referral-card" id="referral-card" aria-expanded="false" aria-controls="referral-share">
             <div class="referral-left">
               <div class="referral-icon" aria-hidden="true">👥</div>
               <div class="referral-copy">
@@ -63,18 +63,29 @@
               <span class="referral-pct-label" data-i18n="referralLabelShort">Referral</span>
               <span class="referral-pct">0.5%</span>
             </div>
+          </button>
+
+          <div class="referral-share" id="referral-share" hidden>
+            <p class="referral-share-label" data-i18n="refReady">Your referral link</p>
+            <div class="referral-share-row">
+              <input id="referral-link" type="text" readonly />
+              <button type="button" id="referral-copy" data-i18n="refCopy">Copy link</button>
+            </div>
+            <p class="referral-share-note" data-i18n="refNote">Friend opens this link, then downloads the APK from this page.</p>
           </div>
 
-          <button type="button" class="hero-download" id="hero-download">
+          <p class="invite-banner" id="invite-banner" hidden></p>
+
+          <a class="hero-download" id="hero-download" href="downloads/nexwallet.apk" download="Nexwallet.apk">
             <span class="dl-left">
               <span class="dl-icon" aria-hidden="true">⬇</span>
               <span>
                 <span data-i18n="dlTitle">Download & earn now</span>
-                <small data-i18n="dlSub">Android · Preview</small>
+                <small data-i18n="dlSub">Android · APK</small>
               </span>
             </span>
             <span class="dl-arrow" aria-hidden="true">→</span>
-          </button>
+          </a>
 
           <p class="disclaimer" data-i18n="disclaimer">*Rewards vary. Earnings aren’t guaranteed. Rates may change.</p>
         </div>
@@ -84,10 +95,10 @@
           <div class="hero-scene" aria-label="Nexwallet reward scene">
             <div class="hero-art-wrap">
               <picture>
-                <source srcset="assets/hero_3d.webp?v=m14" type="image/webp" />
+                <source srcset="assets/hero_3d.webp?v=m15" type="image/webp" />
                 <img
                   class="hero-art"
-                  src="assets/hero_3d.png?v=m14"
+                  src="assets/hero_3d.png?v=m15"
                   alt="Nexwallet assistant, checklist and wallet with reward coins"
                   width="512"
                   height="472"
@@ -153,7 +164,7 @@
         <div class="why-grid">
           <article class="why-item">
             <div class="why-icon">
-              <img src="assets/why_shield.png?v=m14" alt="" width="64" height="64" loading="lazy" decoding="async" />
+              <img src="assets/why_shield.png?v=m15" alt="" width="64" height="64" loading="lazy" decoding="async" />
             </div>
             <div class="why-copy">
               <h3 data-i18n="why1Title">Trusted protection.</h3>
@@ -162,7 +173,7 @@
           </article>
           <article class="why-item">
             <div class="why-icon">
-              <img src="assets/why_bolt.png?v=m14" alt="" width="64" height="64" loading="lazy" decoding="async" />
+              <img src="assets/why_bolt.png?v=m15" alt="" width="64" height="64" loading="lazy" decoding="async" />
             </div>
             <div class="why-copy">
               <h3 data-i18n="why2Title">Quick experience.</h3>
@@ -171,7 +182,7 @@
           </article>
           <article class="why-item">
             <div class="why-icon">
-              <img src="assets/why_clipboard.png?v=m14" alt="" width="64" height="64" loading="lazy" decoding="async" />
+              <img src="assets/why_clipboard.png?v=m15" alt="" width="64" height="64" loading="lazy" decoding="async" />
             </div>
             <div class="why-copy">
               <h3 data-i18n="why3Title">More ways. More rewards.</h3>
@@ -197,20 +208,20 @@
   </footer>
 
   <div class="download-bar">
-    <button type="button" class="download-btn" id="download-btn">
+    <a class="download-btn" id="download-btn" href="downloads/nexwallet.apk" download="Nexwallet.apk">
       <span class="dl-left">
         <span class="dl-icon" aria-hidden="true">⬇</span>
         <span>
           <span data-i18n="dlTitle">Download & earn now</span>
-          <small data-i18n="dlSub">Android · Preview</small>
+          <small data-i18n="dlSub">Android · APK</small>
         </span>
       </span>
       <span class="dl-arrow" aria-hidden="true">→</span>
-    </button>
+    </a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=m14" defer></script>
+  <script src="app.js?v=m15" defer></script>
 </body>
 </html>
